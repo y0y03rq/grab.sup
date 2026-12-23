@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0e14">
+<link rel="manifest" href="/manifest.webmanifest"><title>Grwbsup v4 · Super God-Tier</title>
+<style>
+:root{--bg:#0b0e14;--card:#131822;--card2:#1b2230;--line:#263042;--tx:#eef2f7;--dim:#8b98ad;--acc:#10d68a;--blue:#38bdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,sans-serif;padding-bottom:96px}
+header{position:sticky;top:0;z-index:30;background:#0b0e14f2;padding:10px 12px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}input,button{font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+button{cursor:pointer}button.p{background:var(--acc);color:#052016;border-color:var(--acc);font-weight:700}button.blue{background:#38bdf822;color:var(--blue);border-color:#38bdf866;font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}.card.sel{border-color:var(--acc)}
+.acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}.acts button{flex:1 1 45%;font-size:12px;padding:6px}
+#dock{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#11141bf5;border-top:1px solid var(--line);padding:8px 10px;display:flex;gap:6px;overflow-x:auto}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#000e;border:1px solid var(--line);border-radius:10px;padding:8px 14px;opacity:0;transition:.2s;pointer-events:none}#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Grwbsup <span style="color:var(--acc)">v4 TS+PWA</span></b><label style="font-size:12px;color:var(--dim)"><input type="checkbox" id="directOnly" checked> Direct Only</label></div>
+  <div class="row"><input id="api" placeholder="https://grabsup.y0y0y03rq.workers.dev" style="flex:1"><button class="p" id="loadBtn">โหลด</button></div>
+</header>
+<div id="grid"></div>
+<div id="dock"><button id="selAll">เลือกทั้งหมด</button><button id="clearSel">ล้าง</button><button class="blue" id="batch1DM">🚀 ส่งเข้า 1DM</button><button class="p" id="batchYtDlp">📋 Copy yt-dlp (ทั้งชุด)</button></div>
+<div id="toast"></div>
+<script type="module">
+import { build1DMIntentUrl, buildYtDlpCommand, buildBatchYtDlpCommand } from "/src/client/handoff.ts";
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+const $ = (s) => document.querySelector(s), sel = new Set(); let items = [];
+const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2200); };
+const render = () => { $("#grid").innerHTML = items.map((it) => `<div class="card ${sel.has(it.id)?"sel":""}"><div style="font-weight:600;font-size:13px">${it.title||it.id}</div><div class="acts"><button data-act="pick" data-id="${it.id}">${sel.has(it.id)?"✓ เลือก":"เลือก"}</button><button class="blue" data-act="1dm" data-id="${it.id}">🚀 1DM</button><button class="p" data-act="ytdlp" data-id="${it.id}">📋 yt-dlp</button></div></div>`).join(""); };
+$("#grid").addEventListener("click", async (e) => { const b = e.target.closest("button[data-act]"); if (!b) return; const it = items.find((x) => x.id === b.dataset.id); if (!it) return; if (b.dataset.act === "pick") { sel.has(it.id) ? sel.delete(it.id) : sel.add(it.id); render(); } else if (b.dataset.act === "1dm" && it.url) { location.href = build1DMIntentUrl(it); } else if (b.dataset.act === "ytdlp" && it.url) { await navigator.clipboard.writeText(buildYtDlpCommand(it)); toast("คัดลอกคำสั่ง yt-dlp แล้ว"); } });
+$("#selAll").onclick = () => { items.forEach((i) => sel.add(i.id)); render(); }; $("#clearSel").onclick = () => { sel.clear(); render(); };
+$("#batchYtDlp").onclick = async () => { const p = items.filter((i) => sel.has(i.id) && i.url); if (!p.length) return toast("เลือกรายการที่มีลิงก์ก่อน"); await navigator.clipboard.writeText(buildBatchYtDlpCommand(p)); toast("คัดลอก " + p.length + " รายการแล้ว"); };
+$("#batch1DM").onclick = () => { const f = items.find((i) => sel.has(i.id) && i.url); if (!f) return toast("เลือกรายการที่มีลิงก์ก่อน"); location.href = build1DMIntentUrl(f); };
+</script>
+</body>
+</html>
