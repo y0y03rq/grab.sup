@@ -1,39 +1,188 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0e14">
-<link rel="manifest" href="/manifest.webmanifest"><title>Grwbsup v4 · Super God-Tier</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>Grwbsup v4 · Super God-Tier</title>
 <style>
-:root{--bg:#0b0e14;--card:#131822;--card2:#1b2230;--line:#263042;--tx:#eef2f7;--dim:#8b98ad;--acc:#10d68a;--blue:#38bdf8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,sans-serif;padding-bottom:96px}
-header{position:sticky;top:0;z-index:30;background:#0b0e14f2;padding:10px 12px;border-bottom:1px solid var(--line)}
-.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}input,button{font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
-button{cursor:pointer}button.p{background:var(--acc);color:#052016;border-color:var(--acc);font-weight:700}button.blue{background:#38bdf822;color:var(--blue);border-color:#38bdf866;font-weight:600}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;padding:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}.card.sel{border-color:var(--acc)}
-.acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}.acts button{flex:1 1 45%;font-size:12px;padding:6px}
-#dock{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#11141bf5;border-top:1px solid var(--line);padding:8px 10px;display:flex;gap:6px;overflow-x:auto}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#000e;border:1px solid var(--line);border-radius:10px;padding:8px 14px;opacity:0;transition:.2s;pointer-events:none}#toast.show{opacity:1}
+:root{--bg:#0b0e14;--card:#131822;--card2:#1b2230;--line:#263042;--tx:#eef2f7;--dim:#8b98ad;--acc:#10d68a;--blue:#38bdf8;--warn:#f59e0b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;padding-bottom:96px}
+header{position:sticky;top:0;z-index:30;background:#0b0e14f2;backdrop-filter:blur(10px);padding:10px 12px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+input,select,button{font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+button{cursor:pointer;white-space:nowrap}
+button.p{background:var(--acc);color:#052016;border-color:var(--acc);font-weight:700}
+button.blue{background:#38bdf822;color:var(--blue);border-color:#38bdf866;font-weight:600}
+#status{font-size:12px;color:var(--dim);padding:6px 12px 0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;padding:10px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#090c12;display:block}
+.cbody{padding:9px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ctitle{font-weight:600;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{font-size:11px;color:var(--dim);display:flex;justify-content:space-between}
+.acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}
+.acts button{flex:1 1 45%;font-size:12px;padding:6px}
+#dock{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#11141bf5;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));display:flex;gap:6px;overflow-x:auto}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#000e;border:1px solid var(--line);border-radius:10px;padding:8px 14px;opacity:0;transition:.2s;pointer-events:none;z-index:90;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
 </style>
 </head>
 <body>
 <header>
-  <div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Grwbsup <span style="color:var(--acc)">v4 TS+PWA</span></b><label style="font-size:12px;color:var(--dim)"><input type="checkbox" id="directOnly" checked> Direct Only</label></div>
-  <div class="row"><input id="api" placeholder="https://grabsup.y0y0y03rq.workers.dev" style="flex:1"><button class="p" id="loadBtn">โหลด</button></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:6px">
+    <b>Grwbsup <span style="color:var(--acc)">v4 TS+PWA</span></b>
+    <label style="font-size:12px;color:var(--dim)"><input type="checkbox" id="directOnly" checked> Direct Only</label>
+  </div>
+  <div class="row" style="margin-bottom:6px">
+    <input id="api" value="https://supjav.y0y0y03rq.workers.dev" style="flex:1;min-width:180px">
+    <select id="cat">
+      <option value="latest">ล่าสุด</option>
+      <option value="popular">ยอดนิยม</option>
+      <option value="uncensored">Uncensored</option>
+      <option value="censored">Censored</option>
+      <option value="chinese-sub">ซับจีน</option>
+      <option value="store">คลังที่บันทึก (Store)</option>
+    </select>
+    <button class="p" id="loadBtn">โหลด</button>
+    <button id="nextBtn">ถัดไป ▶</button>
+  </div>
+  <div class="row">
+    <input id="q" placeholder="ค้นหารหัสเรื่อง เช่น SSIS-842..." style="flex:1">
+    <button id="searchBtn">🔍 ค้นหา</button>
+  </div>
 </header>
+<div id="status">พร้อมใช้งาน — กด "โหลด" เพื่อดึงรายการวิดีโอ</div>
 <div id="grid"></div>
-<div id="dock"><button id="selAll">เลือกทั้งหมด</button><button id="clearSel">ล้าง</button><button class="blue" id="batch1DM">🚀 ส่งเข้า 1DM</button><button class="p" id="batchYtDlp">📋 Copy yt-dlp (ทั้งชุด)</button></div>
+<div id="dock">
+  <button id="selAll">เลือกทั้งหมด</button>
+  <button id="clearSel">ล้าง</button>
+  <button class="blue" id="batch1DM">🚀 ส่งเข้า 1DM</button>
+  <button class="p" id="batchYtDlp">📋 Copy yt-dlp (ทั้งชุด)</button>
+</div>
 <div id="toast"></div>
+
 <script type="module">
 import { build1DMIntentUrl, buildYtDlpCommand, buildBatchYtDlpCommand } from "/src/client/handoff.ts";
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
-const $ = (s) => document.querySelector(s), sel = new Set(); let items = [];
-const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2200); };
-const render = () => { $("#grid").innerHTML = items.map((it) => `<div class="card ${sel.has(it.id)?"sel":""}"><div style="font-weight:600;font-size:13px">${it.title||it.id}</div><div class="acts"><button data-act="pick" data-id="${it.id}">${sel.has(it.id)?"✓ เลือก":"เลือก"}</button><button class="blue" data-act="1dm" data-id="${it.id}">🚀 1DM</button><button class="p" data-act="ytdlp" data-id="${it.id}">📋 yt-dlp</button></div></div>`).join(""); };
-$("#grid").addEventListener("click", async (e) => { const b = e.target.closest("button[data-act]"); if (!b) return; const it = items.find((x) => x.id === b.dataset.id); if (!it) return; if (b.dataset.act === "pick") { sel.has(it.id) ? sel.delete(it.id) : sel.add(it.id); render(); } else if (b.dataset.act === "1dm" && it.url) { location.href = build1DMIntentUrl(it); } else if (b.dataset.act === "ytdlp" && it.url) { await navigator.clipboard.writeText(buildYtDlpCommand(it)); toast("คัดลอกคำสั่ง yt-dlp แล้ว"); } });
-$("#selAll").onclick = () => { items.forEach((i) => sel.add(i.id)); render(); }; $("#clearSel").onclick = () => { sel.clear(); render(); };
-$("#batchYtDlp").onclick = async () => { const p = items.filter((i) => sel.has(i.id) && i.url); if (!p.length) return toast("เลือกรายการที่มีลิงก์ก่อน"); await navigator.clipboard.writeText(buildBatchYtDlpCommand(p)); toast("คัดลอก " + p.length + " รายการแล้ว"); };
-$("#batch1DM").onclick = () => { const f = items.find((i) => sel.has(i.id) && i.url); if (!f) return toast("เลือกรายการที่มีลิงก์ก่อน"); location.href = build1DMIntentUrl(f); };
+
+const $ = (s) => document.querySelector(s);
+const sel = new Set();
+let items = [];
+let page = 1;
+
+const base = () => $("#api").value.trim().replace(/\/+$/, "");
+const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2600); };
+
+async function loadList(resetPage = true) {
+  if (resetPage) page = 1;
+  const cat = $("#cat").value;
+  const q = $("#q").value.trim();
+  $("#status").textContent = "กำลังโหลดรายการ...";
+  try {
+    let endpoint = `${base()}/api/list?cat=${encodeURIComponent(cat)}&page=${page}`;
+    if (cat === "store") endpoint = `${base()}/api/store`;
+    else if (q) endpoint = `${base()}/api/list?q=${encodeURIComponent(q)}&page=${page}`;
+
+    const r = await fetch(endpoint);
+    const data = await r.json();
+    const raw = data.items || data.videos || data.data || [];
+    items = raw.map((x, idx) => ({
+      id: String(x.id || x.code || idx),
+      title: x.title || x.name || x.id || "Untitled",
+      img: x.img || x.thumb || x.poster || "",
+      href: x.href || x.url || "",
+      url: x.streamUrl || x.m3u8 || (x.links && x.links[0] && x.links[0].url) || "",
+    }));
+    render();
+    $("#status").textContent = items.length
+      ? `โหลดแล้ว ${items.length} รายการ (หน้า ${page})`
+      : `ไม่พบรายการ (ต้นทางอาจติด Turnstile — ลองสลับไปที่ "คลังที่บันทึก (Store)" หรือเช็ก /api/diag)`;
+  } catch (err) {
+    $("#status").textContent = "โหลดไม่สำเร็จ: " + err.message;
+    toast("เชื่อมต่อ API ไม่ได้");
+  }
+}
+
+async function resolveLink(it) {
+  if (it.url) return it.url;
+  toast("กำลังดึงลิงก์ตรงสำหรับ " + it.id + "...");
+  const qs = it.href ? `url=${encodeURIComponent(it.href)}` : `id=${encodeURIComponent(it.id)}`;
+  const r = await fetch(`${base()}/api/resolve?${qs}`);
+  const d = await r.json();
+  const found = d.url || (d.links && d.links[0] && d.links[0].url) || "";
+  if (!found) throw new Error(d.error || "ไม่พบลิงก์สตรีม");
+  it.url = found;
+  render();
+  return found;
+}
+
+function render() {
+  $("#grid").innerHTML = items.map((it) => `
+    <div class="card ${sel.has(it.id) ? "sel" : ""}">
+      ${it.img ? `<img class="thumb" loading="lazy" src="${base()}/api/img?u=${encodeURIComponent(it.img)}" alt="">` : ""}
+      <div class="cbody">
+        <div class="ctitle">${it.title}</div>
+        <div class="cmeta"><span>#${it.id}</span><span>${it.url ? "🟢 พร้อมโหลด" : "⚪ รอดึงลิงก์"}</span></div>
+        <div class="acts">
+          <button data-act="pick" data-id="${it.id}">${sel.has(it.id) ? "✓ เลือก" : "เลือก"}</button>
+          <button class="blue" data-act="1dm" data-id="${it.id}">🚀 1DM</button>
+          <button class="p" data-act="ytdlp" data-id="${it.id}">📋 yt-dlp</button>
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+$("#loadBtn").onclick = () => loadList(true);
+$("#searchBtn").onclick = () => loadList(true);
+$("#nextBtn").onclick = () => { page++; loadList(false); };
+$("#selAll").onclick = () => { items.forEach((i) => sel.add(i.id)); render(); };
+$("#clearSel").onclick = () => { sel.clear(); render(); };
+
+$("#grid").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-act]");
+  if (!b) return;
+  const it = items.find((x) => x.id === b.dataset.id);
+  if (!it) return;
+  if (b.dataset.act === "pick") { sel.has(it.id) ? sel.delete(it.id) : sel.add(it.id); render(); return; }
+  try {
+    await resolveLink(it);
+    if (b.dataset.act === "1dm") {
+      location.href = build1DMIntentUrl(it);
+      toast("ส่งเข้า 1DM แล้ว");
+    } else if (b.dataset.act === "ytdlp") {
+      await navigator.clipboard.writeText(buildYtDlpCommand(it));
+      toast("คัดลอกคำสั่ง yt-dlp แล้ว");
+    }
+  } catch (err) {
+    toast("ดึงลิงก์ไม่สำเร็จ: " + err.message);
+  }
+});
+
+$("#batchYtDlp").onclick = async () => {
+  const picked = items.filter((i) => sel.has(i.id));
+  if (!picked.length) return toast("เลือกรายการก่อน");
+  toast(`กำลังดึงลิงก์ ${picked.length} รายการ...`);
+  for (const it of picked) { try { await resolveLink(it); } catch {} }
+  const ready = picked.filter((i) => i.url);
+  if (!ready.length) return toast("ดึงลิงก์ไม่สำเร็จ");
+  await navigator.clipboard.writeText(buildBatchYtDlpCommand(ready));
+  toast(`คัดลอกคำสั่ง yt-dlp ${ready.length} รายการแล้ว`);
+};
+
+$("#batch1DM").onclick = async () => {
+  const first = items.find((i) => sel.has(i.id));
+  if (!first) return toast("เลือกรายการก่อน");
+  try {
+    await resolveLink(first);
+    location.href = build1DMIntentUrl(first);
+  } catch (err) {
+    toast("ดึงลิงก์ไม่สำเร็จ: " + err.message);
+  }
+};
 </script>
 </body>
 </html>
